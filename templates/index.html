@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tic-Tac-Toe AI</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main class="wrap">
+ <section class="panel game">
+  <header><h1>Tic-Tac-Toe</h1><div id="ai-status" class="status" aria-live="polite"><span class="dot"></span><span id="ai-status-text">Loading…</span></div></header>
+  <p id="message" class="message" role="status" aria-live="polite"></p>
+  <div id="board" class="board" role="grid" aria-label="Tic-Tac-Toe board"></div>
+  <div class="controls">
+   <label>You play <select id="side"><option value="X">X (first)</option><option value="O">O (AI first)</option></select></label>
+   <button id="reset" class="btn">New game</button>
+  </div>
+ </section>
+ <aside class="side">
+  <section class="panel"><h2>Scoreboard</h2>
+   <div class="score"><div><b id="s-human">0</b><span>You</span></div><div><b id="s-draw">0</b><span>Draws</span></div><div><b id="s-ai">0</b><span>AI</span></div></div></section>
+  <section class="panel"><h2>Move history</h2><ol id="history" class="history"></ol></section>
+  <section class="panel note"><h2>How the AI decides</h2>
+   <p>A small NumPy neural network proposes a move. An exact minimax layer checks it; if the proposal isn't optimal, minimax picks an optimal move instead. Each AI move is labelled <b>model</b> or <b>fallback</b>.</p></section>
+ </aside>
+</main><script src="/static/app.js"></script></body></html>
